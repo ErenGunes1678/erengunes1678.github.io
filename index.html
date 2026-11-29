@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eren Güneş · Games</title>
+<meta name="description" content="Eren Güneş, game developer. Mobile puzzle games made at R2D Games and personal projects like Rampart Rush.">
+<meta property="og:title" content="Eren Güneş · Game Developer">
+<meta property="og:description" content="Mobile puzzle games and personal projects by Eren Güneş.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">
+<style id="css">
+/* VOICE: a game's attract screen at night: confident, playful, dark purple
+   IDEA: gameplay always running behind the page; the content sits on glassy purple HUD panels
+   PICTURE: full-screen fixed gameplay video, pixel-art portrait, game rows with real store icons
+   COLOUR and TYPE: deep purple ground, violet edges, sunny yellow + pink accents; Poppins, Fredoka, Nunito
+   LAYOUT: fixed nav with Games dropdown, full hero, Studio work list, Personal work list, footer */
+:root{color-scheme:dark;--bg:#0e0620;--panel:rgba(22,11,46,.8);--panel2:rgba(48,22,96,.92);--line:rgba(167,139,250,.22);--violet:#8b5cf6;--lav:#c4b5fd;--ink:#fff;--muted:#bcb0dc;--sun:#ffd23f;--pink:#ff4f8b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance}
+a{color:inherit}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto}
+#bg{position:fixed;inset:0;z-index:-1;background:#0e0620}
+#bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+#bg video.show{opacity:1}
+#bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(20,8,44,.25),rgba(14,6,32,.82) 78%),linear-gradient(rgba(30,10,70,.35),rgba(14,6,32,.55))}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:20;padding:14px max(5vw,16px);transition:background .25s,padding .25s}
+.top-nav.solid{background:rgba(16,7,36,.92);padding-block:8px;box-shadow:0 1px 0 var(--line);backdrop-filter:blur(8px)}
+.top-nav .wrap{display:flex;align-items:center;gap:clamp(10px,3vw,34px);max-width:1240px}
+.logo{font-family:Poppins,sans-serif;font-size:24px;text-decoration:none;white-space:nowrap;margin-right:auto}
+.logo b{font-weight:800}.logo span{font-weight:600;color:var(--lav)}
+.links{display:flex;align-items:center;gap:clamp(4px,2vw,24px)}
+.links>a,.dd>button{font-family:Poppins,sans-serif;font-weight:600;font-size:16px;color:#ece8ff;text-decoration:none;background:none;border:0;min-height:44px;padding:0 6px;cursor:pointer;display:flex;align-items:center;gap:6px}
+.links>a:hover,.dd>button:hover,.dd.open>button{color:var(--sun)}
+.dd{position:relative}
+.dd>button svg{width:12px;height:12px;transition:transform .2s}
+.dd.open>button svg{transform:rotate(180deg)}
+.menu{position:absolute;top:calc(100% + 8px);right:-40px;width:320px;background:#1b0d3a;border:1px solid var(--line);border-radius:18px;padding:8px;box-shadow:0 24px 50px rgba(0,0,0,.5);display:none;list-style:none;margin:0}
+.dd.open .menu{display:block}
+.menu .grp{font-size:12px;font-weight:700;color:var(--muted);padding:8px 10px 4px}
+.menu a{display:flex;align-items:center;gap:12px;padding:7px 8px;border-radius:12px;text-decoration:none;min-height:52px}
+.menu a:hover,.menu a:focus-visible{background:rgba(139,92,246,.22)}
+.menu img,.menu .ini{width:40px;height:40px;border-radius:11px;flex:none;object-fit:cover}
+.menu b{display:block;font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;line-height:1.1}
+.menu small{color:var(--muted);font-size:13px}
+.btn{min-height:44px;padding:0 18px;border-radius:14px;border:0;background:var(--sun);color:#1a0d36;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn.violet{background:var(--violet);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.hero{min-height:max(560px,100svh);display:grid;place-items:center;position:relative}
+.hero-in{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);padding:110px max(5vw,16px) 130px;max-width:1300px}
+.pix{flex:none;width:clamp(250px,32vw,460px);aspect-ratio:1;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 0 0 4px #2a1650,0 0 0 8px rgba(139,92,246,.55),0 26px 50px rgba(0,0,0,.55)}
+#anim{width:100%;height:100%;background:#2a1650 url(assets/eren-coding-sheet.png) 0 0/4000% 100% no-repeat;image-rendering:pixelated}
+.hero h1{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(46px,8.6vw,136px);letter-spacing:-.01em;text-transform:uppercase;color:#f1eeff;text-shadow:0 6px 0 rgba(0,0,0,.35)}
+.hero .sub{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(24px,3.4vw,50px);margin:14px 0 0}
+.hero .sub em{font-style:normal;color:var(--sun);margin-right:.25em}
+.now{position:absolute;left:max(5vw,16px);bottom:28px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:rgba(22,11,46,.78);border:1px solid var(--line);border-radius:14px;padding:6px 12px;font-size:14px;color:var(--muted)}
+.now b{font-family:Fredoka,sans-serif;font-weight:600;font-size:16px;color:#fff}
+.dots{display:flex}
+.dots button{width:28px;height:28px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots button::before{content:"";width:9px;height:9px;border-radius:50%;background:#6b5aa8}
+.dots button[aria-current=true]::before{background:var(--sun);width:20px;border-radius:6px}
+.mouse{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:30px;height:50px;border:3px solid #ece8ff;border-radius:16px;display:flex;justify-content:center;padding-top:8px}
+.mouse::before{content:"";width:4px;height:10px;border-radius:2px;background:var(--sun);animation:wheel 1.6s ease-in-out infinite}
+@keyframes wheel{50%{transform:translateY(10px);opacity:.3}}
+.shelf{padding:clamp(40px,6vw,80px) max(5vw,16px) 10px;scroll-margin-top:60px}
+.shelf-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px;padding-bottom:16px;border-bottom:2px solid var(--line)}
+.shelf-head .k{margin:0 0 6px;font-family:Fredoka,sans-serif;font-weight:600;font-size:15px;color:var(--lav)}
+.shelf-head h2{font-family:Poppins,sans-serif;font-weight:800;font-size:clamp(34px,5vw,58px)}
+.shelf-head .count{color:var(--muted);font-size:15px}
+.list{display:grid;gap:14px}
+.game{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;align-items:center;gap:clamp(12px,2.4vw,26px);padding:16px clamp(14px,2.4vw,24px);background:var(--panel);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(10px);transition:background .2s,border-color .2s,transform .2s;position:relative;cursor:default}
+.game:hover,.game.playing{background:var(--panel2);border-color:rgba(196,181,253,.55)}
+.game.playing{transform:translateX(6px);box-shadow:-6px 0 0 var(--sun)}
+.no{font-family:Poppins,sans-serif;font-weight:800;font-size:22px;color:#6f5fb0;width:2ch}
+.game.playing .no{color:var(--sun)}
+.ic{width:clamp(64px,8vw,92px);aspect-ratio:1;border-radius:24%;overflow:hidden;flex:none;box-shadow:0 6px 0 rgba(0,0,0,.35);background:var(--c,#3b2a78)}
+.ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ini{display:grid;place-items:center;font-family:Poppins,sans-serif;font-weight:800;color:#fff;font-size:26px;background:var(--c,#3b2a78)}
+.info h3{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,28px)}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 6px}
+.meta span{font-size:13px;font-weight:700;color:var(--lav);background:rgba(139,92,246,.18);padding:3px 10px;border-radius:999px}
+.info p{margin:0;color:#ddd5f5}
+.info .note{font-size:14px;color:var(--muted);margin-top:4px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.stores{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.store{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:12px;background:#fff;color:#1a0d36;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
+.store.play{background:var(--pink);color:#fff}
+.soon{font-size:14px;color:var(--muted);white-space:nowrap}
+.pv{font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+.game.playing .pv{color:var(--sun)}
+.pv .on,.game.playing .pv .off{display:none}.game.playing .pv .on{display:inline}
+.ctl{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:12px}
+.ctl button{min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-weight:700;cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.ctl .del{margin-left:auto;color:#ff8fb1}
+.ctl .del.armed{background:#d6204f;color:#fff;border-color:#d6204f}
+.add{min-height:64px;border:2px dashed var(--line);border-radius:22px;background:transparent;color:var(--lav);cursor:pointer;font-family:Fredoka,sans-serif;font-weight:600;font-size:19px}
+.empty{padding:34px 24px;border:2px dashed var(--line);border-radius:22px;text-align:center;color:var(--muted);background:var(--panel)}
+.empty h3{color:#fff;font-family:Fredoka,sans-serif;font-size:24px;margin-bottom:6px}
+footer{padding:60px max(5vw,16px) 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);padding-top:18px}
+.bar{position:sticky;bottom:0;z-index:15;background:var(--sun);color:#1a0d36;padding:12px max(5vw,16px)}
+.bar .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar p{margin:0 auto 0 0;font-weight:700}
+.bar .btn{background:#1a0d36;color:#fff}
+.bar .btn.ghost{background:transparent;color:#1a0d36;box-shadow:inset 0 0 0 2px #1a0d36}
+dialog{border:1px solid var(--line);border-radius:24px;padding:0;width:min(560px,94vw);background:#1b0d3a;color:#fff;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(8,3,20,.75)}
+dialog form{padding:24px;display:grid;gap:14px;max-height:88vh;overflow:auto}
+dialog h2{font-family:Fredoka,sans-serif;font-size:28px}
+label{display:grid;gap:5px;font-weight:700;font-size:14px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{font-size:16px;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:#120827;color:#fff}
+textarea{min-height:72px;resize:vertical}
+input[type=color]{padding:4px;width:72px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:#ff8fb1;font-size:14px;margin:0;min-height:1em}
+.acts{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){.mouse::before{animation:none}#bg video,.game{transition:none}.game.playing{transform:none}}
+@media(max-width:820px){.game{grid-template-columns:auto minmax(0,1fr)}.no{display:none}.side{grid-column:1/-1;align-items:stretch}.stores{justify-content:flex-start}.pv{display:none}}
+@media(max-width:760px){.links .wide{display:none}.hero-in{flex-direction:column;text-align:center;gap:8px;padding-top:92px}.pix{width:min(280px,72vw)}.mouse{display:none}.now{left:50%;transform:translateX(-50%);bottom:18px;width:max-content;max-width:92vw;justify-content:center}.menu{right:-8px;width:min(320px,92vw)}.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<div id="root">
+<div id="bg" aria-hidden="true"><video id="bgA" muted playsinline loop preload="auto"></video><video id="bgB" muted playsinline loop preload="auto"></video></div>
+<nav class="top-nav" id="topnav" aria-label="Main"><div class="wrap"><a class="logo" href="#top" id="logo"></a>
+<div class="links"><a href="#top" class="wide">Home</a>
+<div class="dd" id="dd"><button id="ddBtn" aria-expanded="false" aria-controls="gmenu">Games <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><ul class="menu" id="gmenu"></ul></div>
+<a href="#studio" class="wide">Studio work</a><a href="#personal" class="wide">Personal</a></div>
+<button class="btn" id="editBtn" hidden>Edit</button></div></nav>
+<header class="hero" id="top">
+<div class="hero-in"><div class="pix" id="pix"><div id="anim" role="img" aria-label="Pixel-art animation of Eren Güneş coding a game at his desk"></div></div><div><h1 id="pname"></h1><p class="sub" id="prole"></p></div></div>
+<div class="now" id="now" hidden><span>Now playing</span><b id="nowName"></b><div class="dots" id="dots" role="group" aria-label="Choose background game"></div></div>
+<a class="mouse" href="#studio" aria-label="Scroll to the games"></a>
+</header>
+<section class="shelf" id="studio"><div class="wrap">
+<div class="shelf-head"><div><p class="k" id="studioK"></p><h2>Studio work</h2></div><span class="count" id="studioN"></span></div>
+<div class="list" id="list-studio"></div>
+</div></section>
+<section class="shelf" id="personal"><div class="wrap">
+<div class="shelf-head"><div><p class="k">My own projects</p><h2>Personal work</h2></div><span class="count" id="personalN"></span></div>
+<div class="list" id="list-personal"></div>
+</div></section>
+<footer><div class="wrap"><span id="foot"></span><span>Hover a game to watch it in the background. Store buttons open the official pages.</span></div></footer>
+<div class="bar" id="bar" hidden><div class="wrap"><p id="barMsg"></p><button class="btn ghost" id="profBtn">Edit profile</button><button class="btn ghost" id="discardBtn">Discard</button><button class="btn" id="saveBtn">Publish changes</button></div></div>
+<dialog id="dlg"><form id="gform" novalidate>
+<h2 id="dlgTitle">Add a game</h2>
+<label>Game title<input id="f-title" required maxlength="80"></label>
+<div class="two"><label>Section<select id="f-section"><option value="studio">Studio work</option><option value="personal">Personal work</option></select></label>
+<label>Studio <small>for studio work</small><input id="f-studio" maxlength="60"></label></div>
+<div class="two"><label>Genre<input id="f-genre" maxlength="40" placeholder="Puzzle"></label>
+<label>Tile colour <small>shown when there is no icon</small><input id="f-color" type="color" value="#6d4bd8"></label></div>
+<label>Short description<textarea id="f-tagline" maxlength="200"></textarea></label>
+<label>Google Play link <small>starts with https://</small><input id="f-play" type="url" inputmode="url"></label>
+<label>App Store link <small>leave empty if not on iOS</small><input id="f-ios" type="url" inputmode="url"></label>
+<label>Note <small>optional, shown small under the description</small><input id="f-note" maxlength="120"></label>
+<label id="iconWrap">Game icon <small>square image</small><input id="f-icon" type="file" accept="image/*"></label>
+<label id="clearWrap" hidden><span><input type="checkbox" id="f-clear" style="min-height:auto;width:auto"> Remove icon</span></label>
+<label id="videoWrap">Gameplay video <small>short MP4 under 20 MB; plays in the background when someone hovers the game</small><input id="f-video" type="file" accept="video/mp4,video/webm"></label>
+<label id="clearVWrap" hidden><span><input type="checkbox" id="f-clearv" style="min-height:auto;width:auto"> Remove gameplay video</span></label>
+<p class="err" id="ferr" role="alert"></p>
+<div class="acts"><button type="button" class="btn ghost" id="cancelBtn">Cancel</button><button class="btn" id="okBtn">Save game</button></div>
+</form></dialog>
+<dialog id="pdlg"><form id="pform" novalidate>
+<h2>Your profile</h2>
+<label>Name<input id="p-name" maxlength="60"></label>
+<label>Role<input id="p-role" maxlength="80"></label>
+<div class="acts"><button type="button" class="btn ghost" id="pcancel">Cancel</button><button class="btn">Save profile</button></div>
+</form></dialog>
+</div>
+<script type="application/json" id="state">{"profile":{"name":"Eren Güneş","role":"Game Developer"},"games":[{"id":"cashflow-factory","section":"studio","studio":"R2D Games","title":"Cashflow Factory","genre":"Puzzle","tagline":"Tap, sort and stack colorful coins in satisfying conveyor puzzles.","play":"https://play.google.com/store/apps/details?id=com.r2dgames.cashflowfactory","appstore":"https://apps.apple.com/app/id6793511396","note":"Also published on the Jozzy account.","color":"#f5a300","icon":"assets/cashflow-factory-icon.jpg","video":"","poster":""},{"id":"baggage-flow","section":"studio","studio":"R2D Games","title":"Baggage Flow","genre":"Puzzle","tagline":"Send every bag to the matching hole in this colorful airport puzzle.","play":"https://play.google.com/store/apps/details?id=com.r2dgames.baggageflow","appstore":"","note":"","color":"#2f8cff","icon":"assets/baggage-flow-icon.jpg","video":"assets/baggage-flow.mp4","poster":"assets/baggage-flow.jpg"},{"id":"pipe-water-loop","section":"studio","studio":"R2D Games","title":"Pipe Water Loop","genre":"Puzzle","tagline":"Sort colorful balls into matching cups in a relaxing pipe puzzle.","play":"https://play.google.com/store/apps/details?id=com.r2dgames.pipepuzzleloop","appstore":"","note":"","color":"#0fa5b8","icon":"assets/pipe-water-loop-icon.jpg","video":"assets/pipe-water-loop.mp4","poster":"assets/pipe-water-loop.jpg"},{"id":"flow-match","section":"studio","studio":"R2D Games","title":"Flow Match","genre":"Arcade / Puzzle","tagline":"Match colorful jellies, create chain combos and clear puzzle levels.","play":"https://play.google.com/store/apps/details?id=com.R2DGames.JellyMatchChain","appstore":"https://apps.apple.com/app/id6760996952","note":"","color":"#ff4f8b","icon":"assets/flow-match-icon.jpg","video":"","poster":""},{"id":"pop-it-masters","section":"studio","studio":"R2D Games","title":"Pop It Masters Puzzle","genre":"Puzzle","tagline":"Slide pop-it blocks into matching gates and pop through tricky levels.","play":"https://play.google.com/store/apps/details?id=com.r2dgames.popitmasterspuzzle","appstore":"","note":"","color":"#8a5cff","icon":"assets/pop-it-masters-icon.jpg","video":"assets/pop-it-masters.mp4","poster":"assets/pop-it-masters.jpg"},{"id":"rampart-rush","section":"personal","studio":"","title":"Rampart Rush","genre":"Roguelike tower defense","tagline":"Drive a rolling fortress, ram enemy camps and pick a new upgrade every level.","play":"","appstore":"","note":"Made in Unity.","color":"#3f8f3a","icon":"assets/rampart-rush-icon.jpg","video":"assets/rampart-rush.mp4","poster":"assets/rampart-rush.jpg"}]}</script>
+<script id="app">{
+const $ = s => document.querySelector(s);
+const SHELL = $('#root').innerHTML;
+const STYLE = $('#css').textContent;
+const APP = $('#app').textContent;
+const HEAD = '<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Eren Güneş · Games</title>\n<link rel="preconnect" href="https://fonts.googleapis.com">\n<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&family=Poppins:wght@600;800&display=swap" rel="stylesheet">';
+let state;
+try { state = JSON.parse($('#state').textContent); } catch (e) { state = null; }
+if (!state || !Array.isArray(state.games)) state = { profile: {}, games: [] };
+state.profile = state.profile || {};
+let draft = null, editing = false, armed = null, armTimer = null, editingId = null;
+let artifactCap = null, assetsCap = null;
+const reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const safeUrl = u => /^https:\/\/\S+$/i.test(u || '') ? u : '';
+const safeImg = u => /^(\/_blob\/[\w.\-~:@+]+|assets\/[\w.\-]+)$/.test(u || '') ? u : '';
+const safeColor = c => /^#[0-9a-f]{6}$/i.test(c || '') ? c : '#6d4bd8';
+const cur = () => editing ? draft : state;
+const sec = g => g.section === 'personal' ? 'personal' : 'studio';
+const clone = o => JSON.parse(JSON.stringify(o));
+const qid = id => window.CSS && CSS.escape ? CSS.escape(id) : id;
+const ordered = d => [...d.games.filter(g => sec(g) === 'studio'), ...d.games.filter(g => sec(g) === 'personal')];
+const initials = t => esc((t || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join(''));
+function iconHtml(g) { const i = safeImg(g.icon); return i ? `<img src="${esc(i)}" alt="">` : `<span class="ini" style="--c:${safeColor(g.color)};width:100%;height:100%">${initials(g.title)}</span>`; }
+
+/* ---------- fixed background video ---------- */
+let reel = [], reelKey = null, ri = 0, reelTimer = null, frontV = null, activeId = null, hold = false, holdTimer = null;
+function showVideo(g) {
+  const a = $('#bgA'), b = $('#bgB');
+  if (activeId === g.id && frontV) { markActive(); return; }
+  const back = frontV === a ? b : a, old = frontV, src = safeImg(g.video);
+  back.poster = safeImg(g.poster) || '';
+  if (back.getAttribute('src') !== src) back.src = src;
+  const show = () => { back.classList.add('show'); if (old && old !== back) { old.classList.remove('show'); setTimeout(() => { if (frontV !== old) old.pause(); }, 1100); } };
+  if (reduce) { back.pause(); show(); } else { try { back.currentTime = 0; } catch (e) {} const p = back.play(); if (p && p.then) p.then(show, show); else show(); }
+  frontV = back; activeId = g.id;
+  $('#nowName').textContent = g.title;
+  markActive();
+}
+function markActive() {
+  document.querySelectorAll('#dots button').forEach((btn, k) => btn.setAttribute('aria-current', String(reel[k] && reel[k].id === activeId)));
+  document.querySelectorAll('.game[data-row]').forEach(el => el.classList.toggle('playing', el.dataset.row === activeId));
+}
+function schedule() { clearTimeout(reelTimer); if (!reduce && !hold && reel.length > 1) reelTimer = setTimeout(() => playIndex(ri + 1), 9000); }
+function playIndex(i) { if (!reel.length) return; ri = (i + reel.length) % reel.length; showVideo(reel[ri]); schedule(); }
+function setReel(d) {
+  const list = ordered(d).filter(g => safeImg(g.video));
+  const key = list.map(g => g.id + g.video).join('|');
+  if (key === reelKey) { markActive(); return; }
+  reelKey = key; reel = list;
+  $('#now').hidden = !reel.length;
+  $('#dots').innerHTML = reel.map((g, i) => `<button data-clip="${i}" aria-label="Show ${esc(g.title)}"></button>`).join('');
+  const k = reel.findIndex(g => g.id === activeId);
+  if (reel.length) { activeId = null; playIndex(k >= 0 ? k : 0); }
+}
+function preview(id) {
+  const k = reel.findIndex(g => g.id === id); if (k < 0) return;
+  hold = true; clearTimeout(reelTimer); clearTimeout(holdTimer); ri = k; showVideo(reel[k]);
+}
+function release(delay) { clearTimeout(holdTimer); holdTimer = setTimeout(() => { hold = false; schedule(); }, delay); }
+
+/* ---------- rendering ---------- */
+function row(g, i, list) {
+  const play = safeUrl(g.play), ios = safeUrl(g.appstore), id = esc(g.id), hasV = !!safeImg(g.video);
+  const stores = [play && `<a class="store play" href="${esc(play)}" target="_blank" rel="noopener">▶ Google Play</a>`, ios && `<a class="store" href="${esc(ios)}" target="_blank" rel="noopener">App Store</a>`].filter(Boolean).join('') || '<span class="soon">Store page coming soon</span>';
+  const meta = [g.genre || 'Game', sec(g) === 'studio' ? (g.studio || 'Studio work') : 'Personal project'].map(t => `<span>${esc(t)}</span>`).join('');
+  const ctl = editing ? `<div class="ctl"><button data-act="up" data-id="${id}" ${i === 0 ? 'disabled' : ''}>↑ Up</button><button data-act="down" data-id="${id}" ${i === list.length - 1 ? 'disabled' : ''}>↓ Down</button><button data-act="edit" data-id="${id}">Edit</button><button data-act="del" data-id="${id}" class="del${armed === g.id ? ' armed' : ''}">${armed === g.id ? 'Confirm delete' : 'Delete'}</button></div>` : '';
+  return `<article class="game${activeId === g.id ? ' playing' : ''}" data-row="${id}" style="--c:${safeColor(g.color)}"><span class="no">${String(i + 1).padStart(2, '0')}</span><div class="ic">${iconHtml(g)}</div><div class="info"><h3>${esc(g.title)}</h3><div class="meta">${meta}</div><p>${esc(g.tagline)}</p>${g.note ? `<p class="note">${esc(g.note)}</p>` : ''}</div><div class="side"><div class="stores">${stores}</div>${hasV ? '<span class="pv"><span class="off">▶ Hover to watch</span><span class="on">▶ Now playing in the background</span></span>' : ''}</div>${ctl}</article>`;
+}
+function renderList(s, d) {
+  const list = d.games.filter(g => sec(g) === s);
+  let html = list.map(row).join('');
+  if (editing) html += `<button class="add" data-act="add" data-sec="${s}">+ Add a game to ${s === 'studio' ? 'Studio work' : 'Personal work'}</button>`;
+  else if (!list.length) html = `<div class="empty"><h3>More games on the way</h3><p>New projects will show up here.</p></div>`;
+  $('#list-' + s).innerHTML = html;
+  return list;
+}
+function renderMenu(d) {
+  const grp = (s, label) => { const l = d.games.filter(g => sec(g) === s); return l.length ? `<li class="grp">${label}</li>` + l.map(g => `<li><a href="#${s}" data-go="${esc(g.id)}">${safeImg(g.icon) ? `<img src="${esc(safeImg(g.icon))}" alt="">` : `<span class="ini" style="--c:${safeColor(g.color)};font-size:15px">${initials(g.title)}</span>`}<span><b>${esc(g.title)}</b><small>${esc(g.genre || 'Game')}</small></span></a></li>`).join('') : ''; };
+  $('#gmenu').innerHTML = grp('studio', 'Studio work') + grp('personal', 'Personal work') || '<li class="grp">No games yet</li>';
+}
+function render() {
+  const d = cur(), p = d.profile || {};
+  const name = p.name || 'My games', parts = name.trim().split(/\s+/);
+  $('#logo').innerHTML = `<b>${esc(parts[0].toLowerCase())}</b><span>${esc(parts.slice(1).join('').toLowerCase())}</span>`;
+  $('#pname').textContent = name;
+  const rw = (p.role || '').trim().split(/\s+/);
+  $('#prole').innerHTML = rw[0] ? `<em>${esc(rw[0])}</em>${esc(rw.slice(1).join(' '))}` : '';
+  $('#anim').setAttribute('aria-label', 'Pixel-art animation of ' + name + ' coding a game at his desk');
+  $('#foot').textContent = '© ' + new Date().getFullYear() + ' ' + name;
+  const st = renderList('studio', d), pe = renderList('personal', d);
+  const studios = [...new Set(st.map(g => (g.studio || '').trim()).filter(Boolean))];
+  $('#studioK').textContent = studios.length ? 'Made at ' + studios.join(' and ') : 'Made with a studio';
+  $('#studioN').textContent = st.length + (st.length === 1 ? ' game' : ' games');
+  $('#personalN').textContent = pe.length + (pe.length === 1 ? ' game' : ' games');
+  renderMenu(d); setReel(d);
+  $('#bar').hidden = !editing;
+  if (editing) {
+    const changed = JSON.stringify(draft) !== JSON.stringify(state);
+    $('#saveBtn').disabled = !changed;
+    $('#discardBtn').textContent = changed ? 'Discard' : 'Done';
+    if (!$('#barMsg').dataset.lock) $('#barMsg').textContent = changed ? 'Unsaved changes. Visitors see them after you publish.' : 'Editing. Move, edit or delete games, or add new ones.';
+  }
+}
+
+/* ---------- editing ---------- */
+function msg(t, lock) { const m = $('#barMsg'); m.textContent = t; if (lock) m.dataset.lock = '1'; else delete m.dataset.lock; }
+function startEdit() { draft = clone(state); editing = true; msg(''); render(); }
+function stopEdit() { editing = false; draft = null; armed = null; msg(''); render(); }
+function move(id, dir) {
+  const g0 = draft.games.find(g => g.id === id); if (!g0) return;
+  const idx = draft.games.map((g, i) => i).filter(i => sec(draft.games[i]) === sec(g0));
+  const p = idx.findIndex(i => draft.games[i].id === id), q = p + dir;
+  if (q < 0 || q >= idx.length) return;
+  const a = idx[p], b = idx[q];
+  [draft.games[a], draft.games[b]] = [draft.games[b], draft.games[a]];
+  render();
+  const btn = document.querySelector(`[data-act="${dir < 0 ? 'up' : 'down'}"][data-id="${qid(id)}"]`);
+  if (btn && !btn.disabled) btn.focus(); else document.querySelector(`[data-act="edit"][data-id="${qid(id)}"]`)?.focus();
+}
+function openDialog(d) { if (typeof d.showModal === 'function') d.showModal(); else d.setAttribute('open', ''); }
+function closeDialog(d) { if (typeof d.close === 'function') d.close(); else d.removeAttribute('open'); }
+function openGame(id, s) {
+  editingId = id;
+  const g = id ? draft.games.find(x => x.id === id) : { section: s || 'studio', studio: s === 'personal' ? '' : 'R2D Games', color: '#6d4bd8' };
+  $('#dlgTitle').textContent = id ? 'Edit game' : 'Add a game';
+  $('#f-title').value = g.title || ''; $('#f-section').value = sec(g); $('#f-studio').value = g.studio || '';
+  $('#f-genre').value = g.genre || ''; $('#f-tagline').value = g.tagline || '';
+  $('#f-play').value = g.play || ''; $('#f-ios').value = g.appstore || ''; $('#f-note').value = g.note || '';
+  $('#f-color').value = safeColor(g.color); $('#f-icon').value = ''; $('#f-clear').checked = false; $('#f-video').value = ''; $('#f-clearv').checked = false;
+  $('#iconWrap').hidden = !assetsCap; $('#clearWrap').hidden = !(assetsCap && safeImg(g.icon));
+  $('#videoWrap').hidden = !assetsCap; $('#clearVWrap').hidden = !(assetsCap && safeImg(g.video));
+  $('#ferr').textContent = ''; $('#okBtn').disabled = false;
+  openDialog($('#dlg')); $('#f-title').focus();
+}
+async function upload(file, what) {
+  $('#okBtn').disabled = true; $('#ferr').textContent = 'Uploading ' + what + '…';
+  const r = await assetsCap.upload(file); return safeImg(r.url) || ('/_blob/' + r.id);
+}
+async function submitGame(e) {
+  e.preventDefault();
+  const title = $('#f-title').value.trim(), play = $('#f-play').value.trim(), ios = $('#f-ios').value.trim();
+  if (!title) { $('#ferr').textContent = 'Give the game a title.'; $('#f-title').focus(); return; }
+  if (play && !safeUrl(play)) { $('#ferr').textContent = 'The Google Play link must start with https://'; $('#f-play').focus(); return; }
+  if (ios && !safeUrl(ios)) { $('#ferr').textContent = 'The App Store link must start with https://'; $('#f-ios').focus(); return; }
+  const old = editingId ? draft.games.find(x => x.id === editingId) : null;
+  let icon = old ? (old.icon || '') : '', video = old ? (old.video || '') : '', poster = old ? (old.poster || '') : '';
+  if ($('#f-clear').checked) icon = '';
+  if ($('#f-clearv').checked) { video = ''; poster = ''; }
+  const ifile = $('#f-icon').files && $('#f-icon').files[0], vfile = $('#f-video').files && $('#f-video').files[0];
+  try {
+    if (ifile && assetsCap) icon = await upload(ifile, 'icon');
+    if (vfile && assetsCap) {
+      if (vfile.size > 20 * 1024 * 1024) { $('#ferr').textContent = 'That video is over 20 MB. Trim it or lower its quality first.'; $('#okBtn').disabled = false; return; }
+      video = await upload(vfile, 'video'); poster = '';
+    }
+  } catch (err) { $('#ferr').textContent = 'The upload did not go through. Try a smaller file.'; $('#okBtn').disabled = false; return; }
+  const g = { id: old ? old.id : 'g' + Date.now().toString(36), section: $('#f-section').value === 'personal' ? 'personal' : 'studio', studio: $('#f-studio').value.trim(), title, genre: $('#f-genre').value.trim(), tagline: $('#f-tagline').value.trim(), play, appstore: ios, note: $('#f-note').value.trim(), color: safeColor($('#f-color').value), icon, video, poster };
+  if (old) draft.games[draft.games.indexOf(old)] = g; else draft.games.push(g);
+  closeDialog($('#dlg')); render();
+  document.querySelector(`[data-row="${qid(g.id)}"]`)?.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+}
+function buildDoc(st) {
+  const json = JSON.stringify(st).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n<html lang="en">\n<head>\n' + HEAD + '\n<style id="css">' + STYLE + '</style>\n</head>\n<body>\n<div id="root">' + SHELL + '</div>\n<script type="application/json" id="state">' + json + '<\/script>\n<script id="app">' + APP + '<\/script>\n</body>\n</html>\n';
+}
+async function save() {
+  if (!artifactCap) { msg('Saving only works on the page itself on claude.ai, signed in as the owner.', true); return; }
+  $('#saveBtn').disabled = true; msg('Publishing…', true);
+  try { await artifactCap.publish(buildDoc(draft)); msg('Published. Reloading…', true); }
+  catch (err) {
+    const c = err && err.code;
+    msg(c === 'conflict' ? 'The page changed somewhere else and reloaded. Make your edit again.' : (c === 'not_granted' || c === 'not_writer') ? 'This account cannot publish this page.' : 'Could not publish. Try again in a moment.', true);
+    $('#saveBtn').disabled = false;
+  }
+}
+
+/* ---------- events ---------- */
+const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
+function onLists(e) {
+  const b = e.target.closest('[data-act]');
+  if (b && editing) {
+    const id = b.dataset.id, act = b.dataset.act;
+    if (act === 'up') move(id, -1);
+    else if (act === 'down') move(id, 1);
+    else if (act === 'edit') openGame(id);
+    else if (act === 'add') openGame(null, b.dataset.sec);
+    else if (act === 'del') {
+      clearTimeout(armTimer);
+      if (armed === id) { armed = null; draft.games = draft.games.filter(g => g.id !== id); msg('Game removed. Discard brings it back until you publish.'); render(); return; }
+      armed = id; render(); document.querySelector(`[data-act="del"][data-id="${qid(id)}"]`)?.focus();
+      armTimer = setTimeout(() => { armed = null; if (editing) render(); }, 4000);
+    }
+    return;
+  }
+  const r = e.target.closest('[data-row]');
+  if (r && !e.target.closest('a,button') && !fine.matches) { preview(r.dataset.row); release(20000); }
+}
+for (const id of ['#list-studio', '#list-personal']) {
+  const el = $(id);
+  el.addEventListener('click', onLists);
+  el.addEventListener('mouseover', e => { const r = e.target.closest('[data-row]'); if (r && fine.matches && r.dataset.row !== activeId) preview(r.dataset.row); else if (r && fine.matches) { hold = true; clearTimeout(reelTimer); clearTimeout(holdTimer); } });
+  el.addEventListener('mouseleave', () => { if (fine.matches) release(1500); });
+  el.addEventListener('focusin', e => { const r = e.target.closest('[data-row]'); if (r) preview(r.dataset.row); });
+  el.addEventListener('focusout', e => { if (!el.contains(e.relatedTarget)) release(1500); });
+}
+function setMenu(open) { $('#dd').classList.toggle('open', open); $('#ddBtn').setAttribute('aria-expanded', String(open)); }
+$('#ddBtn').addEventListener('click', e => { e.stopPropagation(); setMenu(!$('#dd').classList.contains('open')); });
+$('#dd').addEventListener('mouseenter', () => { if (fine.matches) setMenu(true); });
+$('#dd').addEventListener('mouseleave', () => { if (fine.matches) setMenu(false); });
+$('#dd').addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); $('#ddBtn').focus(); } });
+document.addEventListener('click', e => { if (!e.target.closest('#dd')) setMenu(false); });
+$('#gmenu').addEventListener('mouseover', e => { const a = e.target.closest('[data-go]'); if (a) preview(a.dataset.go); });
+$('#gmenu').addEventListener('mouseleave', () => release(1500));
+$('#gmenu').addEventListener('click', e => {
+  const a = e.target.closest('[data-go]'); if (!a) return;
+  e.preventDefault(); setMenu(false);
+  const r = document.querySelector(`[data-row="${qid(a.dataset.go)}"]`);
+  if (r) { r.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' }); preview(a.dataset.go); release(8000); }
+});
+$('#dots').addEventListener('click', e => { const b = e.target.closest('[data-clip]'); if (b) { hold = false; playIndex(+b.dataset.clip); } });
+$('#editBtn').addEventListener('click', () => editing ? stopEdit() : startEdit());
+$('#discardBtn').addEventListener('click', stopEdit);
+$('#saveBtn').addEventListener('click', save);
+$('#gform').addEventListener('submit', submitGame);
+$('#cancelBtn').addEventListener('click', () => closeDialog($('#dlg')));
+$('#profBtn').addEventListener('click', () => { const p = draft.profile || {}; $('#p-name').value = p.name || ''; $('#p-role').value = p.role || ''; openDialog($('#pdlg')); $('#p-name').focus(); });
+$('#pcancel').addEventListener('click', () => closeDialog($('#pdlg')));
+$('#pform').addEventListener('submit', e => { e.preventDefault(); draft.profile = Object.assign({}, draft.profile, { name: $('#p-name').value.trim(), role: $('#p-role').value.trim() }); closeDialog($('#pdlg')); render(); });
+/* pixel-art sprite: 40 frames at 8 fps */
+if (!reduce) { const el = $('#anim'); let last = -1; const tick = t => { const k = Math.floor(t / 125) % 40; if (k !== last) { last = k; el.style.backgroundPositionX = (k / 39 * 100) + '%'; } requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+const onScroll = () => $('#topnav').classList.toggle('solid', window.scrollY > 40);
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+render();
+
+(async () => {
+  const C = window.claude; if (!C || typeof C.use !== 'function') return;
+  let owner = false;
+  try { const u = await C.use('user'); owner = (await u?.isOwner()) ?? false; } catch (e) { owner = false; }
+  if (!owner) return;
+  try { artifactCap = await C.use('artifact'); } catch (e) { artifactCap = null; }
+  try { assetsCap = await C.use('assets'); } catch (e) { assetsCap = null; }
+  $('#editBtn').hidden = false;
+})();
+}</script>
+</body>
+</html>
